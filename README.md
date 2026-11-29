@@ -8,7 +8,7 @@ Measured on the [Who&When](https://github.com/ag2ai/Agents_Failure_Attribution) 
 those baselines and then adds a scope-delineation pass and a spectrum-based (SBFL) scorer
 to beat them.
 
-> **Status:** Phase 3 — baseline harness + scope pass + spectrum/fusion scorer. Baseline numbers measured on Groq; long-log fusion verdict pending.
+> **Status:** Phase 3 — baseline harness + scope pass + spectrum/fusion scorer, measured on Groq across short and long logs. Headline result: the step-level spectrum recovers long-log accuracy 5× where the one-shot baseline collapses.
 
 ---
 
@@ -36,16 +36,24 @@ An honest negative result in this regime.
 
 | Method | Agent acc | Step acc | n |
 |---|---:|---:|---:|
-| **Baseline** (`all_at_once`) | **10.0%** | **0.0%** | 10 |
-| Spectrum / Fused | _pending_ | _pending_ | — |
+| Baseline (`all_at_once`) | 10.0% | 0.0% | 10 |
+| **Spectrum** (scope) | **50.0%** | **20.0%** | 10 |
+| Fused (weight tuned on dev) | 57.1% | 28.6% | 7 (test split) |
 
-*The one-shot baseline collapses on long logs* (10% vs 60%) — precisely the regime where per-step
-localization should help. The spectrum/fused run on long logs is **not yet measured** (it's the fair
-test of the fusion idea); numbers will land here when that run completes.
+*The one-shot baseline collapses on long logs* (10% / 0%) — exactly the regime per-step localization is
+for — and the **step-level spectrum recovers it to 50% / 20%**: a 5× jump in agent accuracy and the first
+non-zero step accuracy. The method that *added noise* on short logs is the method that *saves* long ones.
 
-**Takeaway:** baseline reproduction succeeds and beats the published numbers on short logs; the
-baseline's collapse on long logs is itself the finding that motivates the spectrum approach; whether
-fusion wins there is measured-pending, and reported as open rather than claimed.
+Fusion is the tell. Tuning the fusion weight on a held-out dev split drove it to **0.0** — the tuner
+independently judged the LLM vote worthless here and fell back to **pure spectrum**. So the fused row
+(57.1% / 28.6% on its 7-log test split) is spectrum under another name; the gap vs. the 50/20 spectrum row
+is only the smaller split, not a real gain. The honest reading: on long logs fusion doesn't *beat* spectrum —
+it *rediscovers* it.
+
+**Takeaway:** the baseline beats the published numbers on short logs but collapses on long ones
+(10% / 0%); the step-level spectrum recovers long-log accuracy 5× to 50% / 20%, and a dev-tuned fusion
+weight of 0.0 confirms the spectrum — not the LLM vote — is what carries long logs. Short logs want one
+LLM pass; long logs want the spectrum. That regime split is the result.
 
 Every number is reproducible from a clean checkout — results are deterministic via the on-disk judge
 cache (`python -m mafa.cli --method <m> --judge groq --subset <algo|hand> …`).
@@ -95,7 +103,7 @@ Who&When log
 
 | Backend | Role |
 |---|---|
-| **Groq** (`llama-3.3-70b-versatile`, free tier) | **Default headline judge** — strong, fast, comparable to the paper's model class. |
+| **Groq** (`openai/gpt-oss-120b`, free tier) | **Default headline judge** — strong, fast reasoning model; `reasoning_effort=low` keeps it cheap. |
 | **Gemini** (`gemini-2.0-flash`, free tier) | Alternate cloud judge with a high daily request cap. |
 | **Ollama** (`llama3.2:3B`, local) | Offline/reproducible fallback + an ablation row ("runs fully on a 4 GB laptop"). |
 
