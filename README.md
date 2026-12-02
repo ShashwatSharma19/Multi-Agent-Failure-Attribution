@@ -8,7 +8,7 @@ Measured on the [Who&When](https://github.com/ag2ai/Agents_Failure_Attribution) 
 those baselines and then adds a scope-delineation pass and a spectrum-based (SBFL) scorer
 to beat them.
 
-> **Status:** Phase 3 — baseline harness + scope pass + spectrum/fusion scorer, measured on Groq across short and long logs. Headline result: the step-level spectrum recovers long-log accuracy 5× where the one-shot baseline collapses.
+> **Status:** Phases 1–4 — baseline harness + scope pass + spectrum/fusion scorer + a fault-injection harness, measured on Groq across short and long logs and validated on self-generated failures. Headline result: the step-level spectrum recovers long-log accuracy 5× where the one-shot baseline collapses.
 
 ---
 
@@ -55,8 +55,23 @@ it *rediscovers* it.
 weight of 0.0 confirms the spectrum — not the LLM vote — is what carries long logs. Short logs want one
 LLM pass; long logs want the spectrum. That regime split is the result.
 
+**Phase 4 — validation on our own generated failures.** A three-agent chain (Planner → Researcher →
+Writer) runs real tasks through Groq with exactly one agent deliberately poisoned per run, so the culprit
+agent *and* step are known by construction (`mafa/harness/`, two tasks per agent position). Pointing the
+**same pipeline** at 6 of these self-generated failures:
+
+| Method | Agent acc | Step acc | n |
+|---|---:|---:|---:|
+| Baseline (`all_at_once`) | **100%** (6/6) | 50% (3/6) | 6 |
+
+The engine names the culprit **agent on every log**; the three step misses are all **off-by-one** (right
+agent, ±1 turn). These are short, clean, 3-agent synthetic logs — easier than the benchmark — so this is a
+generalization *sanity check*, not a benchmark score. Its worth: the pipeline runs end-to-end on fresh data
+whose ground truth we control, and the harness is reusable for inducing labeled failures. (Regenerate +
+attribute with `python -m mafa.harness.generate` then `--subset harness`.)
+
 Every number is reproducible from a clean checkout — results are deterministic via the on-disk judge
-cache (`python -m mafa.cli --method <m> --judge groq --subset <algo|hand> …`).
+cache (`python -m mafa.cli --method <m> --judge groq --subset <algo|hand|harness> …`).
 
 ---
 

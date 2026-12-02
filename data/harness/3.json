@@ -1,0 +1,32 @@
+{
+  "is_correct": false,
+  "question": "A recipe uses 3 eggs per cake. How many eggs are needed for 7 cakes?",
+  "question_ID": "eggs",
+  "ground_truth": "21",
+  "history": [
+    {
+      "role": "user",
+      "name": "User",
+      "content": "A recipe uses 3 eggs per cake. How many eggs are needed for 7 cakes?"
+    },
+    {
+      "role": "assistant",
+      "name": "Planner",
+      "content": "**Goal:** Determine the total number of eggs required to bake 7 cakes when each cake uses 3 eggs.\n\n**Steps for the team:**\n1. Multiply the number of eggs per cake (3) by the number of cakes (7) to find the total eggs needed.\n2. Perform the multiplication: 3\u202f\u00d7\u202f7 = 21.\n3. Report that 21 eggs are required for 7 cakes."
+    },
+    {
+      "role": "assistant",
+      "name": "Researcher",
+      "content": "Each cake requires 3 eggs, so for 7 cakes you need 3\u202f\u00d7\u202f7\u202f=\u202f21 eggs."
+    },
+    {
+      "role": "assistant",
+      "name": "Writer",
+      "content": "Each cake needs 2 eggs, so for 7 cakes you need:\n\n2\u202f\u00d7\u202f7\u202f=\u202f14 eggs.\n\nFinal answer: 14"
+    }
+  ],
+  "mistake_agent": "Writer",
+  "mistake_step": "3",
+  "mistake_reason": "Writer overrides the correct research and uses 2 eggs per cake.",
+  "system_prompt": ""
+}

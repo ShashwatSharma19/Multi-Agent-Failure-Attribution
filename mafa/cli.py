@@ -33,6 +33,7 @@ PAPER_BASELINE = {"agent": 53.5, "step": 14.2}
 _SUBSET_DIR = {
     "algo": ("data/whoandwhen/Who&When/Algorithm-Generated", False),
     "hand": ("data/whoandwhen/Who&When/Hand-Crafted", True),
+    "harness": ("data/harness", False),  # Phase 4: our own generated failure logs (agent id in `name`)
 }
 
 

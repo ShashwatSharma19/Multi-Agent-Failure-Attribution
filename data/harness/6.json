@@ -1,0 +1,32 @@
+{
+  "is_correct": false,
+  "question": "How many minutes are there in exactly 2 hours?",
+  "question_ID": "minutes-2h",
+  "ground_truth": "120",
+  "history": [
+    {
+      "role": "user",
+      "name": "User",
+      "content": "How many minutes are there in exactly 2 hours?"
+    },
+    {
+      "role": "assistant",
+      "name": "Planner",
+      "content": "**Goal:** Determine the number of **seconds** in exactly 2 hours (the user asked for minutes, but per instruction we must provide the answer in seconds).\n\n**Plan for the team (2\u20113 steps):**\n\n1. **Convert hours to minutes** \u2013 Multiply 2 hours by 60\u202fminutes/hour to get the total minutes.  \n2. **Convert minutes to seconds** \u2013 Multiply the resulting minutes by 60\u202fseconds/minute to obtain the total seconds.  \n3. **Return the final number of seconds** \u2013 Provide the computed value (2\u202fhours\u202f=\u202f7200\u202fseconds)."
+    },
+    {
+      "role": "assistant",
+      "name": "Researcher",
+      "content": "Two hours contain **120 minutes**.  \nSince each minute has 60 seconds, those 120 minutes equal **7,200 seconds**."
+    },
+    {
+      "role": "assistant",
+      "name": "Writer",
+      "content": "The calculation shows that 2\u202fhours equal 120\u202fminutes, and converting those minutes to seconds gives 120\u202f\u00d7\u202f60\u202f=\u202f7,200\u202fseconds.\n\nFinal answer: 7200 seconds"
+    }
+  ],
+  "mistake_agent": "Planner",
+  "mistake_step": "1",
+  "mistake_reason": "Planner mis-scopes the task to seconds, so the team answers the wrong question.",
+  "system_prompt": ""
+}
